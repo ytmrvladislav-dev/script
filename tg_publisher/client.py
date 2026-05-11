@@ -29,10 +29,10 @@ async def create_client(config: Config) -> TelegramClient:
     return client
 
 
-async def resolve_group(client: TelegramClient, group_username: str) -> "Channel":
-    """Получает объект группы по username или invite-ссылке."""
-    entity = await client.get_entity(group_username)
-    logger.info(f"✅ Группа найдена: {entity.title} (id={entity.id})")
+async def resolve_channel(client: TelegramClient, channel_id: int) -> "Channel":
+    """Получает объект канала/группы по числовому ID."""
+    entity = await client.get_entity(channel_id)
+    logger.info(f"✅ Канал найден: {entity.title} (id={entity.id})")
     return entity
 
 
